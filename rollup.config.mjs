@@ -1,11 +1,10 @@
-import babel from "rollup-plugin-babel";
+import babel from "@rollup/plugin-babel";
+import terser from "@rollup/plugin-terser";
 import htmlTemplate from "rollup-plugin-generate-html-template";
-import resolve from "rollup-plugin-node-resolve";
-import { terser } from "rollup-plugin-terser";
 
 const plugins = [
-	resolve(),
 	babel({
+		babelHelpers: "bundled",
 		exclude: "node_modules/**"
 	}),
 	htmlTemplate({
